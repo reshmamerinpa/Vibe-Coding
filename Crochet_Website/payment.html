@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Review a demo checkout for your Crochet by Merin order.">
+    <meta name="theme-color" content="#f8f5ee">
+    <title>Checkout | Crochet by Merin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body data-page="payment">
+    <div class="announcement-bar text-center">Little things, made with a lot of love <span aria-hidden="true">♡</span></div>
+    <nav class="navbar navbar-expand-lg site-nav sticky-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand brand-mark" href="index.html"><span class="brand-flower" aria-hidden="true">✿</span><span>crochet <small>by merin</small></span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavMenu" aria-controls="siteNavMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="siteNavMenu">
+          <ul class="navbar-nav mx-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#about">Our story</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+          </ul>
+          <div class="nav-actions">
+            <a class="nav-icon" href="shop.html" aria-label="Search products"><i class="bi bi-search" aria-hidden="true"></i></a>
+            <a class="nav-icon" href="login.html" aria-label="Sign in"><i class="bi bi-person" aria-hidden="true"></i></a>
+            <a class="nav-icon wishlist-link" href="wishlist.html" aria-label="Wishlist"><i class="bi bi-heart" aria-hidden="true"></i><span class="wishlist-count">0</span></a>
+            <a class="nav-icon bag-link" href="cart.html" aria-label="Shopping cart" aria-current="page"><i class="bi bi-cart2" aria-hidden="true"></i><span class="bag-count">0</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="store-page">
+      <div class="container">
+        <header class="store-page-header">
+          <p class="eyebrow">One last little step</p>
+          <h1>Checkout</h1>
+          <p>Review your order and delivery details.</p>
+        </header>
+        <div class="store-empty-state" id="paymentEmptyState" hidden>
+          <i class="bi bi-bag" aria-hidden="true"></i>
+          <h2>Your cart is empty</h2>
+          <p>Add a handmade favorite before heading to checkout.</p>
+          <a class="button button-primary" href="shop.html">Browse the shop <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="payment-layout" id="paymentContent" hidden>
+          <section class="payment-form-section" aria-labelledby="deliveryTitle">
+            <h2 id="deliveryTitle">Delivery details</h2>
+            <form class="payment-form" id="paymentForm" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label" for="deliveryName">Full name</label>
+                  <input class="form-control" id="deliveryName" name="name" autocomplete="name" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="deliveryEmail">Email address</label>
+                  <input class="form-control" id="deliveryEmail" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="deliveryPhone">Phone number</label>
+                  <input class="form-control" id="deliveryPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" minlength="10" maxlength="15" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="deliveryAddress">Street address</label>
+                  <input class="form-control" id="deliveryAddress" name="address" autocomplete="street-address" required>
+                </div>
+                <div class="col-md-7">
+                  <label class="form-label" for="deliveryCity">City</label>
+                  <input class="form-control" id="deliveryCity" name="city" autocomplete="address-level2" required>
+                </div>
+                <div class="col-md-5">
+                  <label class="form-label" for="deliveryPincode">PIN code</label>
+                  <input class="form-control" id="deliveryPincode" name="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required>
+                </div>
+              </div>
+
+              <fieldset class="payment-methods mt-4">
+                <legend class="form-label">Payment method</legend>
+                <label class="payment-method"><input type="radio" name="paymentMethod" value="cod" checked> Cash on delivery (demo)</label>
+                <label class="payment-method"><input type="radio" name="paymentMethod" value="upi"> UPI (demo only)</label>
+                <label class="payment-method"><input type="radio" name="paymentMethod" value="card"> Card (demo only — no card details collected)</label>
+              </fieldset>
+              <button class="button button-primary" type="submit">Review demo order <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+              <p class="payment-message" id="paymentMessage" role="status" aria-live="polite"></p>
+              <p class="payment-disclaimer">Demo checkout only. No payment is processed, and delivery details are not stored or sent anywhere.</p>
+            </form>
+          </section>
+
+          <aside class="store-summary" aria-labelledby="paymentSummaryTitle">
+            <h2 id="paymentSummaryTitle">Your order</h2>
+            <ul class="payment-order-list" id="paymentOrderItems"></ul>
+            <div class="store-summary-row"><span>Subtotal</span><strong id="paymentSubtotal">₹0</strong></div>
+            <div class="store-summary-row"><span>Shipping</span><span>Calculated later</span></div>
+            <div class="store-summary-row store-summary-total"><span>Total</span><strong id="paymentTotal">₹0</strong></div>
+            <p class="store-summary-note">No amount will be charged in this demo.</p>
+            <a class="text-link" href="cart.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to cart</a>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom">
+        <span>© 2026 Crochet by Merin. All rights reserved.</span>
+        <span><a href="cart.html">Cart</a> · <a href="shop.html">Shop</a> · <a href="index.html">Home</a></span>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="store-pages.js"></script>
+  </body>
+</html>
